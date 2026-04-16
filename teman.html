@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teman</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+<h2>Personal Web Syarif Lazuardi</h2>
+</div>
+
+<!-- NAVBAR -->
+<header>
+<nav class="navbar">
+<a href="index.html">Beranda</a>
+<a href="personal.html">Personal</a>
+<a href="keluarga.html">Keluarga</a>
+<a href="teman.html" class="active">Teman</a>
+<a href="hobi.html">Hobi</a>
+</nav>
+</header>
+
+<section class="container">
+
+<h1 class="title">Teman Saya</h1>
+
+<div class="slider" id="slider">
+
+<div class="slide-card">
+<img src="images/t1.jpeg">
+<h3>Wishnu Wisanggeni</h3>
+</div>
+
+<div class="slide-card">
+<img src="images/t2.jpeg">
+<h3>Ruben Cleosa</h3>
+</div>
+
+<div class="slide-card">
+<img src="images/t3.jpeg">
+<h3>Firstian Dizzi</h3>
+</div>
+
+<div class="slide-card">
+<img src="images/t4.jpeg">
+<h3>Raihan Gunadi</h3>
+</div>
+
+<div class="slide-card">
+<img src="images/t5.jpeg">
+<h3>Ayunda P</h3>
+</div>
+
+<div class="slide-card">
+<img src="images/t6.jpeg">
+<h3>Syafiq S</h3>
+</div>
+
+<div class="slide-card">
+<img src="images/t7.jpeg">
+<h3>Cherie</h3>
+</div>
+
+
+</div>
+
+</section>
+
+<footer>
+© 2026 - Personal Web Syarif Lazuardi
+</footer>
+
+<script>
+
+const slider = document.querySelector('.slider');
+
+let isDown = false;
+let startX;
+let scrollLeft;
+
+slider.addEventListener('mousedown', (e) => {
+isDown = true;
+slider.classList.add('active');
+startX = e.pageX - slider.offsetLeft;
+scrollLeft = slider.scrollLeft;
+});
+
+slider.addEventListener('mouseleave', () => {
+isDown = false;
+});
+
+slider.addEventListener('mouseup', () => {
+isDown = false;
+});
+
+slider.addEventListener('mousemove', (e) => {
+if(!isDown) return;
+e.preventDefault();
+const x = e.pageX - slider.offsetLeft;
+const walk = (x - startX) * 2;
+slider.scrollLeft = scrollLeft - walk;
+});
+
+</script>
+
+</body>
+</html>
